@@ -1,7 +1,7 @@
 # 什么是 WeChatBotEngine
 WeChatBotEngine 是一个基于微信网页版 HTTP 协议的机器人引擎，引擎自身处理了与微信服务器端的通信，并增加了 Bot 小程序的接口 -- 只要开发自己的 Bot 小程序，然后挂到引擎上就能扩展引擎的能力。
 
-# 如何使用 (适合打算运行 WeChatBotEngine 的人的阅读)
+# 如何使用 (适合打算运行 WeChatBotEngine 的人阅读)
 ## 1. 准备环境
 ### (1) 操作系统 | Operating System
 目前只在 linux 下运行。其他环境未测试…
@@ -43,6 +43,10 @@ WeChatBotEngine 自身依赖几个外部工具来完成一些复杂的工作，�
   依赖强度：一般，只要你不加载百度语音识别或其他依赖此外部工具的 Bot 小程序，就可以不用安装 ffmpeg。
 
   **注意：像是 RedHat 家族的 linux，用 rpmfusion 库的 ffmpeg 是不行的（至少目前不行，不支持 amr 格式，已经提了 [bug#4367](https://bugzilla.rpmfusion.org/show_bug.cgi?id=4367)）。你可以使用 http://johnvansickle.com/ffmpeg 提供的静态编译的版本，这个是支持 amr 格式的。**
+
+### (5) MySQL / MariaDB 数据库服务器
+目前，简易通讯录机器人小程序依赖于 MySQL / MariaDB 数据库服务器，因此如果你用到了简易通讯录机器人小程序，则需要安装 MySQL 数据库，并用 `address-book.mysql.sql` 脚本来创建表。
+由于目前还不具备在群消息中用户自己添加、修改通讯录的功能，所以，需要你自己用方法把通讯录导入到数据库中，还得注意：把表中“微信群昵称”列的数值设置为哪个群的昵称（假设微信群的昵称改了，也要相应的在数据库中更新，要不然匹配不到）。
 
 
 ## 2. 配置
