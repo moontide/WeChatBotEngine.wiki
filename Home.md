@@ -18,12 +18,18 @@ WeChatBotEngine 最低需要 JRE 1.7/7.0 的版本。
   * [apache commons io](http://commons.apache.org/proper/commons-io)
   * [apache commons lang3](http://commons.apache.org/proper/commons-lang) 要下载 3.x 版本的
   * [apache commons codec](http://commons.apache.org/proper/commons-codec)
-  * [apache commons pool2](http://commons.apache.org/proper/commons-pool)
-  * [apache commons dbcp2](http://commons.apache.org/proper/commons-dbcp)
+  * <del>[apache commons pool2](http://commons.apache.org/proper/commons-pool)</del>
+  * <del>[apache commons dbcp2](http://commons.apache.org/proper/commons-dbcp)</del>
+  * [apache Tomcat jdbc](http://tomcat.apache.org/) 数据源库已启用 commons-pool 和 commons-dbcp，现已改用 tomcat 自带的 tomcat-jdbc.jar 和 tomcat-juli.jar (tomcat-jdbc.jar 依赖于 tomcat-juli.jar)
   * [apache commons logging](http://commons.apache.org/proper/commons-logging)
   * [apache commons beanutils](http://commons.apache.org/proper/commons-beanutils)
 * [jsoup](https://jsoup.org/download)
-* [mysql jdbc driver](http://dev.mysql.com/downloads/connector/j)
+* [mysql jdbc driver](http://dev.mysql.com/downloads/connector/j) 建议用 5.1.41 以及更高版本，因为[从这个版本开始，jdbc 驱动支持 utf8mb4 编码](https://dev.mysql.com/doc/relnotes/connector-j/5.1/en/news-5-1-41.html)
+
+    >
+    > **Functionality Added or Changed**
+    > 
+    > - Connector/J now supports the utf8mb4 Unicode character set collations implemented in MySQL Server. See [Unicode Character Sets](https://dev.mysql.com/doc/refman/5.7/en/charset-unicode-sets.html) for details.
 
 如果运行带有第三方 Bot 的 WeChatBotEngine，还需要下载第三方 Bot 依赖的类库，依赖具体哪些类库要问第三方 Bot 的作者。
 
@@ -53,6 +59,10 @@ WeChatBotEngine 自身依赖几个外部工具来完成一些复杂的工作，�
 如果是第一次运行，则需要把 `src/config.dist.properties` 复制为 `src/config.properties`，然后用文本编辑器打开 `src/config.properties`，做一下配置。配置项的说明已在配置文件中说的比较详细了，这里就不赘述。
 
 ## 3. 运行
+### 选一个合适的终端软件，建议用 gnome-terminal
+新版本的 gnome-terminal 支持“宽度有歧义的字符”设置（菜单：编辑--配置文件首选项--兼容性--宽度有歧义的字符），将其设置为“宽”。只有这样设置，二维码才能显示正常。
+
+### 运行
     cd WeChatBotEngine所在的目录
     ./run.sh
 
