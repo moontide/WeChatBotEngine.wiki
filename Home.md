@@ -20,16 +20,17 @@ WeChatBotEngine 最低需要 JRE 1.7/7.0 的版本。
   * [apache commons codec](http://commons.apache.org/proper/commons-codec)
   * <del>[apache commons pool2](http://commons.apache.org/proper/commons-pool)</del>
   * <del>[apache commons dbcp2](http://commons.apache.org/proper/commons-dbcp)</del>
-  * [apache Tomcat jdbc](http://tomcat.apache.org/) 数据源库已启用 commons-pool 和 commons-dbcp，现已改用 tomcat 自带的 tomcat-jdbc.jar 和 tomcat-juli.jar (tomcat-jdbc.jar 依赖于 tomcat-juli.jar)
+  * [apache Tomcat jdbc](http://tomcat.apache.org/) 数据源类库已不再使用 commons-pool 和 commons-dbcp，现已改用 tomcat 自带的 tomcat-jdbc.jar 和 tomcat-juli.jar (tomcat-jdbc.jar 依赖于 tomcat-juli.jar)，所以你需要下载 Tomcat 的绿色版（.zip 或 .tar.gz），并从中解压出这两个 .jar 文件。
   * [apache commons logging](http://commons.apache.org/proper/commons-logging)
   * [apache commons beanutils](http://commons.apache.org/proper/commons-beanutils)
 * [jsoup](https://jsoup.org/download)
-* [mysql jdbc driver](http://dev.mysql.com/downloads/connector/j) 建议用 5.1.41 以及更高版本，因为[从这个版本开始，jdbc 驱动支持 utf8mb4 编码](https://dev.mysql.com/doc/relnotes/connector-j/5.1/en/news-5-1-41.html)
+* [mysql jdbc driver](http://dev.mysql.com/downloads/connector/j) <del>建议用 5.1.41 以及更高版本，因为[从这个版本开始，jdbc 驱动支持 utf8mb4 编码](https://dev.mysql.com/doc/relnotes/connector-j/5.1/en/news-5-1-41.html)</del> 刚开始的发行说明里写了下面的话，但现在的发行说明了已经去掉了。
 
     >
     > **Functionality Added or Changed**
     > 
     > - Connector/J now supports the utf8mb4 Unicode character set collations implemented in MySQL Server. See [Unicode Character Sets](https://dev.mysql.com/doc/refman/5.7/en/charset-unicode-sets.html) for details.
+</del>
 
 如果运行带有第三方 Bot 的 WeChatBotEngine，还需要下载第三方 Bot 依赖的类库，依赖具体哪些类库要问第三方 Bot 的作者。
 
